@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能數字生成與預測系統</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-brain"></i> 智能數字生成與預測系統</h1>
+            <p class="subtitle">結合隨機生成與概率統計的智能分析工具</p>
+        </header>
+
+        <!-- 標籤切換 -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="generator">
+                <i class="fas fa-dice"></i> 隨機生成器
+            </button>
+            <button class="tab-btn" data-tab="predictor">
+                <i class="fas fa-chart-line"></i> 智能預測
+            </button>
+        </div>
+
+        <!-- 隨機生成器面板 -->
+        <div class="tab-content active" id="generator">
+            <div class="control-panel">
+                <button class="btn btn-primary" id="generateAll">
+                    <i class="fas fa-sync-alt"></i> 生成全部
+                </button>
+                <button class="btn btn-secondary" id="resetAll">
+                    <i class="fas fa-redo"></i> 重置全部
+                </button>
+            </div>
+
+            <div class="generators-grid" id="generatorsGrid">
+                <!-- 隨機數字生成器卡片將動態生成 -->
+            </div>
+
+            <div class="keyboard-hints">
+                <span><i class="fas fa-keyboard"></i> 快捷鍵：</span>
+                <span><kbd>空格</kbd> 生成全部</span>
+                <span><kbd>R</kbd> 重置</span>
+            </div>
+        </div>
+
+        <!-- 智能預測面板 -->
+        <div class="tab-content" id="predictor">
+            <div class="predictor-header">
+                <h2><i class="fas fa-table"></i> 數字矩陣輸入 (10 × N 格式)</h2>
+                <div class="predictor-controls">
+                    <label>
+                        列數：
+                        <input type="number" id="columnCount" min="1" max="30" value="5">
+                    </label>
+                    <button class="btn btn-primary" id="generateMatrix">
+                        <i class="fas fa-th"></i> 生成矩陣
+                    </button>
+                    <button class="btn btn-success" id="analyzeBtn">
+                        <i class="fas fa-chart-bar"></i> 開始分析
+                    </button>
+                    <button class="btn btn-secondary" id="clearMatrix">
+                        <i class="fas fa-eraser"></i> 清空
+                    </button>
+                    <button class="btn btn-info" id="fillRandomBtn">
+                        <i class="fas fa-random"></i> 隨機填充
+                    </button>
+                </div>
+            </div>
+
+            <div class="matrix-container" id="matrixContainer">
+                <!-- 矩陣表格將動態生成 -->
+            </div>
+
+            <div class="analysis-results" id="analysisResults" style="display: none;">
+                <div class="results-grid">
+                    <!-- 統計分析 -->
+                    <div class="result-card">
+                        <h3><i class="fas fa-chart-pie"></i> 頻率統計</h3>
+                        <div id="frequencyStats"></div>
+                    </div>
+
+                    <!-- 行列分析 -->
+                    <div class="result-card">
+                        <h3><i class="fas fa-calculator"></i> 行列總和分析</h3>
+                        <div id="sumAnalysis"></div>
+                    </div>
+
+                    <!-- 預測建議 -->
+                    <div class="result-card full-width">
+                        <h3><i class="fas fa-lightbulb"></i> 預測建議</h3>
+                        <div id="predictions"></div>
+                    </div>
+
+                    <!-- 熱度圖 -->
+                    <div class="result-card full-width">
+                        <h3><i class="fas fa-fire"></i> 機率熱度圖</h3>
+                        <div id="heatmap"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/stats.js"></script>
+    <script src="js/predictor.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
